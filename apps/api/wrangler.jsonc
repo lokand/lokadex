@@ -1,13 +1,13 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "lokadex-api",
-  "account_id": "aab519b88bd28d659f9823871b87de51",
+  "account_id": "eb4cdc79d7ab4bc23474255405d5e952",
   "main": "src/index.ts",
   "compatibility_date": "2026-10-01",
   "compatibility_flags": ["nodejs_compat"],
   "observability": { "enabled": true },
   // Local development; the production block below points at the real
-  // databases in the Lokadex Cloudflare account (Eastern US).
+  // databases in the Lokand Cloudflare account (Eastern Europe).
   "d1_databases": [
     {
       "binding": "CORE",
@@ -24,21 +24,21 @@
   ],
   "vars": { "ENVIRONMENT": "development" },
   "env": {
-    // Routes (api. / mcp.) are added once the domain is bought.
     "production": {
-      "workers_dev": true,
+      "workers_dev": false,
+      "routes": [{ "pattern": "lokadex.org", "custom_domain": true }],
       "observability": { "enabled": true },
       "d1_databases": [
         {
           "binding": "CORE",
           "database_name": "lokadex-core",
-          "database_id": "a52948de-b166-4e78-a22f-e0ed59f90bc1",
+          "database_id": "041dcaa2-d85a-44bc-8310-0b15c6b9a1c6",
           "migrations_dir": "migrations/core"
         },
         {
           "binding": "PLACES_TR",
           "database_name": "lokadex-places-tr",
-          "database_id": "97c16f23-1588-4208-aae0-ec56c2cf070c",
+          "database_id": "0fef956d-5d9c-4378-8bfa-c787295ffcfa",
           "migrations_dir": "migrations/places"
         }
       ],
